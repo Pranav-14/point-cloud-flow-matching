@@ -6,3 +6,11 @@ data/
 *.ckpt
 .vscode/
 .ipynb_checkpoints/
+
+# 30k runs: keep only the final training sample image per run
+*.tgz
+point-cloud-dit/runs/benchmark/full30k/*/samples_*.png
+!point-cloud-dit/runs/benchmark/full30k/*/samples_030000.png
+# logs of the first, stopped attempts (superseded by baseline_30k.log)
+point-cloud-dit/runs/dit_30k.log
+point-cloud-dit/runs/ptv3_30k.log
