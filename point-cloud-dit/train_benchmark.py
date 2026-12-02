@@ -17,9 +17,15 @@ import torch
 from benchmark_data import DEFAULT_SHAPES, ShapeBank, augmentation
 from dit import PointDiT
 from flow import PRED_TYPES, FlowMatching
+from incontext import InContextDiT, InContextPTv3
 from metrics import nearest_same_class
 from ptv3 import PointPTv3
 from utils import chamfer, save_clouds
+
+# TF32 matrix multiplies on Ampere GPUs (RTX 30xx): several times faster than full float32,
+# with tiny rounding differences that do not matter for training
+torch.backends.cuda.matmul.allow_tf32 = True
+torch.backends.cudnn.allow_tf32 = True
 
 
 def get_args(argv=None):
@@ -36,6 +42,8 @@ def get_args(argv=None):
     p.add_argument("--trans", type=float, default=0.3)
     p.add_argument("--jitter", type=float, default=0.01)
     # model
+    p.add_argument("--cond", choices=["adaln", "incontext"], default="adaln",
+                   help="how time + label enter the network: adaLN-Zero (baseline) or in-context tokens")
     p.add_argument("--fourier", type=int, default=8)
     p.add_argument("--hidden", type=int, default=256, help="DiT only")
     p.add_argument("--depth", type=int, default=8, help="DiT only")
@@ -53,6 +61,7 @@ def get_args(argv=None):
     p.add_argument("--sample-every", type=int, default=1000)
     p.add_argument("--sample-steps", type=int, default=50)
     p.add_argument("--log-every", type=int, default=100)
+    p.add_argument("--ckpt-every", type=int, default=5000, help="save EMA weights every N steps (0 = only at the end)")
     p.add_argument("--no-clamp", action="store_true", help="do not clip samples to [-1, 1]")
     p.add_argument("--out", default=None)
     p.add_argument("--seed", type=int, default=0)
@@ -64,17 +73,21 @@ def get_args(argv=None):
     args.ema = args.ema or (0.99 if overfit else 0.999)
     if args.out is None:
         mode = "overfit" if overfit else "full"
-        args.out = f"runs/benchmark/{mode}/{args.model}_{args.pred}-pred_{args.loss_space}-loss_seed{args.seed}"
+        cond = "" if args.cond == "adaln" else f"_{args.cond}"
+        args.out = f"runs/benchmark/{mode}/{args.model}{cond}_{args.pred}-pred_{args.loss_space}-loss_seed{args.seed}"
     return args
 
 
 def build_model(args, n_classes):
+    incontext = getattr(args, "cond", "adaln") == "incontext"  # old checkpoints have no "cond"
     if args.model == "ptv3":
-        return PointPTv3(
+        cls = InContextPTv3 if incontext else PointPTv3
+        return cls(
             fourier=args.fourier, patch=args.patch, k=args.knn, n_classes=n_classes,
             enc_dims=(64, 128, 256, 512), enc_heads=(2, 4, 8, 16), dec_dims=(64, 128, 256), dec_heads=(2, 4, 8),
         )
-    return PointDiT(hidden=args.hidden, depth=args.depth, heads=args.heads, fourier=args.fourier, n_classes=n_classes)
+    cls = InContextDiT if incontext else PointDiT
+    return cls(hidden=args.hidden, depth=args.depth, heads=args.heads, fourier=args.fourier, n_classes=n_classes)
 
 
 def generate(fm, model, labels, args, steps=None, method="heun", seed=0):
@@ -111,7 +124,7 @@ def main(argv=None):
     fm = FlowMatching(pred=args.pred, loss_space=args.loss_space)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.0)
     n_params = sum(p.numel() for p in model.parameters())
-    print(f"{args.model} | pred={args.pred} loss={args.loss_space} | {n_params / 1e6:.2f}M params | "
+    print(f"{args.model} ({args.cond}) | pred={args.pred} loss={args.loss_space} | {n_params / 1e6:.2f}M params | "
           f"lr={args.lr} ema={args.ema} | device={device}")
 
     log = {"step": [], "loss": [], "eval_step": [], "chamfer": [], "floor": floor}
@@ -149,6 +162,11 @@ def main(argv=None):
                 print(f"  [sample @ {step}] nearest same-class Chamfer {d.mean():.5f} (floor {floor:.5f})")
             log["eval_step"].append(step)
             log["chamfer"].append(d.mean().item())
+        if args.ckpt_every and step % args.ckpt_every == 0 and step < args.steps:
+            # EMA weights only: enough for evaluate_benchmark.py and the convergence curves
+            torch.save({"ema": ema.state_dict(), "args": vars(args), "shapes": bank.names, "step": step},
+                       out / f"ckpt_{step:06d}.pt")
+            (out / "log.json").write_text(json.dumps(log, indent=2))
 
     torch.save({"model": model.state_dict(), "ema": ema.state_dict(), "args": vars(args), "shapes": bank.names}, out / "ckpt.pt")
     (out / "log.json").write_text(json.dumps(log, indent=2))
