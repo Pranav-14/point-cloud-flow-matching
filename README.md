@@ -2,7 +2,7 @@
 
 Generating 2D point clouds (simple shapes) with flow matching. I compare two network architectures, three things the network can predict, and two ways of telling the network what to generate.
 
-**Author:** Pranav Sastry · Project Lab Deep Learning in Computer Vision, TU Darmstadt, WiSe 2026/27
+Project Lab Deep Learning in Computer Vision, TU Darmstadt, WiSe 2026/27
 
 ## What is compared
 
