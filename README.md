@@ -65,7 +65,7 @@ Project Lab Deep Learning in Computer Vision, TU Darmstadt, WiSe 2026/27
 - **Predicting the noise (ε) works worst** and learns slowest.
 - The most common mistake is drawing **one corner too many** (e.g. a pentagon that looks like a hexagon).
 
-**Training progress** (solid = DiT, dashed = PTv3; blue = x, green = v, red = ε)
+**Training progress** (all 12 runs; solid = DiT adaLN-Zero, dash-dot = DiT in-context, dashed = PTv3 adaLN-Zero, dotted = PTv3 in-context; blue = x, green = v, red = ε)
 
 ![Convergence](point-cloud-dit/runs/benchmark/full30k/convergence.png)
 
@@ -75,14 +75,44 @@ Project Lab Deep Learning in Computer Vision, TU Darmstadt, WiSe 2026/27
 
 All numbers with spreads: [`results.md`](point-cloud-dit/runs/benchmark/full30k/results.md).
 
-### My variant: in-context tokens (first result)
+### My variant: in-context tokens in DiT and PTv3
 
-| PTv3, predicting v | Size | MMD-CD ↓ | 1-NNA (0.5 best) | Classifier acc ↑ | Classifier acc after 5k / 10k steps |
-|---|---:|---:|---:|---:|---:|
-| adaLN-Zero (baseline) | 15.9M | 0.0105 | 0.499 | 0.945 | 0.305 / 0.774 |
-| in-context (mine) | **11.5M** | 0.0107 | 0.504 | **0.953** | **0.475 / 0.845** |
+Same data, training and scoring as the baseline; only the conditioning changes. Without the adaLN-Zero layers both networks are smaller: DiT 10.1M (was 15.2M), PTv3 11.5M (was 15.9M).
 
-Same final quality with **28% fewer parameters**, and it **learns faster at the start**. This is one training run; results for x and ε are coming.
+| Model | Predicts | Size | MMD-CD ↓ | COV-CD ↑ | 1-NNA (0.5 best) | Classifier acc ↑ |
+|---|---|---:|---:|---:|---:|---:|
+| DiT in-context | x | 10.1M | 0.0109 | 0.587 | 0.514 | 0.810 |
+| PTv3 in-context | x | 11.5M | **0.0104** | **0.596** | **0.503** | **0.960** |
+| DiT in-context | v | 10.1M | 0.0107 | **0.600** | 0.504 | 0.913 |
+| PTv3 in-context | v | 11.5M | 0.0107 | 0.599 | 0.504 | **0.953** |
+| DiT in-context | ε | 10.1M | 0.0116 | 0.601 | 0.519 | 0.780 |
+| PTv3 in-context | ε | 11.5M | **0.0109** | 0.601 | **0.512** | **0.882** |
+| DiT in-context | average | | 0.0111 | 0.596 | 0.513 | 0.834 |
+| PTv3 in-context | average | | **0.0107** | **0.598** | **0.506** | **0.932** |
+| *Real vs real* | | | *0.0099* | *0.593* | *0.493* | *1.000* |
+
+**Compared with the baseline** (classifier acc, average over x, v, ε):
+
+| | adaLN-Zero | in-context |
+|---|---:|---:|
+| DiT | 0.874 | 0.834 |
+| PTv3 | 0.936 | 0.932 |
+
+**What this shows**
+- **In-context works much better in PTv3 than in DiT** (0.932 vs 0.834 on average), and PTv3 wins for every prediction type.
+- **In-context lowers DiT's accuracy**, as in the DiT paper's image results. **PTv3 keeps its level** for x and v with 28% fewer parameters; only ε drops.
+- **Best prediction differs:** x for PTv3 (0.960, the best run overall), v for DiT (0.913). ε is the weakest for both.
+- **DiT makes shapes too round:** with x, it turns 52% of hexagons into circles and 48% of pentagons into hexagons. PTv3's main mistake is pentagon → hexagon (23%).
+- DiT in-context learns faster at the start (v: 63% vs 48% after 5k steps), but PTv3 overtakes it by 10k steps.
+
+**Generated shapes, in-context, predicting x** (left: DiT, right: PTv3; 6 per shape)
+
+<p>
+<img src="point-cloud-dit/runs/benchmark/full30k/dit_ic_x/eval_samples.png" width="45%">
+<img src="point-cloud-dit/runs/benchmark/full30k/ptv3_ic_x/eval_samples.png" width="45%">
+</p>
+
+All runs are one training seed each; differences of about 0.01 may be noise.
 
 ## Earlier check
 
@@ -100,6 +130,7 @@ cd point-cloud-dit
 python train_benchmark.py --model ptv3 --pred x --steps 30000 --patch 256 --out runs/benchmark/full30k/ptv3_x
 python train_benchmark.py --model dit --pred v --steps 30000 --hidden 320 --heads 5 --out runs/benchmark/full30k/dit_v
 python train_benchmark.py --model ptv3 --pred v --steps 30000 --patch 256 --cond incontext --out runs/benchmark/full30k/ptv3_ic_v
+python train_benchmark.py --model dit --pred v --steps 30000 --hidden 320 --heads 5 --cond incontext --out runs/benchmark/full30k/dit_ic_v
 
 # score one run, then build the table and training-progress plot for all runs
 python evaluate_full.py --run runs/benchmark/full30k/ptv3_x
