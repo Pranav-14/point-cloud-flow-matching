@@ -1,0 +1,33 @@
+runs/benchmark/full30k/ptv3_ic_v: ptv3 (incontext), pred=v, 30000 steps | 128/class, Heun 50, clamp=False, device=cuda
+classifier accuracy on held-out real clouds: 0.9995
+cfg 1.0: mmd_cd 0.0107 ± 0.0003 | cov_cd 0.5986 ± 0.0078 | nna 0.5044 ± 0.0130 | clf_acc 0.9525 ± 0.0056 | nearest_cd 0.0108 ± 0.0002
+real vs real: mmd_cd 0.0099 | cov_cd 0.5926 | nna 0.4932 | clf_acc 0.9998 | nearest_cd 0.0099
+  step   5000: mmd_cd 0.0148 | cov_cd 0.5811 | nna 0.6299 | clf_acc 0.4746 | nearest_cd 0.0147
+  step  10000: mmd_cd 0.0117 | cov_cd 0.5967 | nna 0.5361 | clf_acc 0.8447 | nearest_cd 0.0118
+  step  15000: mmd_cd 0.0114 | cov_cd 0.5918 | nna 0.5347 | clf_acc 0.9062 | nearest_cd 0.0114
+  step  20000: mmd_cd 0.0112 | cov_cd 0.5967 | nna 0.5337 | clf_acc 0.9346 | nearest_cd 0.0112
+  step  25000: mmd_cd 0.0111 | cov_cd 0.5879 | nna 0.5239 | clf_acc 0.9492 | nearest_cd 0.0110
+  step  30000: mmd_cd 0.0111 | cov_cd 0.5869 | nna 0.5264 | clf_acc 0.9531 | nearest_cd 0.0110
+wrote runs/benchmark/full30k/ptv3_ic_v/eval_full.json
+runs/benchmark/full30k/ptv3_ic_x: ptv3 (incontext), pred=x, 30000 steps | 128/class, Heun 50, clamp=False, device=cuda
+classifier accuracy on held-out real clouds: 0.9995
+cfg 1.0: mmd_cd 0.0104 ± 0.0002 | cov_cd 0.5959 ± 0.0087 | nna 0.5031 ± 0.0186 | clf_acc 0.9598 ± 0.0039 | nearest_cd 0.0103 ± 0.0002
+real vs real: mmd_cd 0.0099 | cov_cd 0.5926 | nna 0.4932 | clf_acc 0.9998 | nearest_cd 0.0099
+  step   5000: mmd_cd 0.0174 | cov_cd 0.5684 | nna 0.7520 | clf_acc 0.2930 | nearest_cd 0.0186
+  step  10000: mmd_cd 0.0122 | cov_cd 0.5830 | nna 0.5859 | clf_acc 0.6660 | nearest_cd 0.0124
+  step  15000: mmd_cd 0.0110 | cov_cd 0.5908 | nna 0.5342 | clf_acc 0.8535 | nearest_cd 0.0108
+  step  20000: mmd_cd 0.0109 | cov_cd 0.5898 | nna 0.5308 | clf_acc 0.9180 | nearest_cd 0.0107
+  step  25000: mmd_cd 0.0107 | cov_cd 0.5859 | nna 0.5215 | clf_acc 0.9521 | nearest_cd 0.0105
+  step  30000: mmd_cd 0.0107 | cov_cd 0.5850 | nna 0.5298 | clf_acc 0.9580 | nearest_cd 0.0107
+wrote runs/benchmark/full30k/ptv3_ic_x/eval_full.json
+runs/benchmark/full30k/ptv3_ic_eps: ptv3 (incontext), pred=eps, 30000 steps | 128/class, Heun 50, clamp=False, device=cuda
+classifier accuracy on held-out real clouds: 0.9995
+cfg 1.0: mmd_cd 0.0109 ± 0.0003 | cov_cd 0.6006 ± 0.0088 | nna 0.5118 ± 0.0152 | clf_acc 0.8822 ± 0.0133 | nearest_cd 0.0258 ± 0.0063
+real vs real: mmd_cd 0.0099 | cov_cd 0.5926 | nna 0.4932 | clf_acc 0.9998 | nearest_cd 0.0099
+  step   5000: mmd_cd 0.0254 | cov_cd 0.5684 | nna 0.8306 | clf_acc 0.1729 | nearest_cd 0.3570
+  step  10000: mmd_cd 0.0154 | cov_cd 0.5820 | nna 0.6616 | clf_acc 0.4385 | nearest_cd 0.0760
+  step  15000: mmd_cd 0.0127 | cov_cd 0.5908 | nna 0.5654 | clf_acc 0.6797 | nearest_cd 0.0458
+  step  20000: mmd_cd 0.0119 | cov_cd 0.5830 | nna 0.5469 | clf_acc 0.8018 | nearest_cd 0.0333
+  step  25000: mmd_cd 0.0114 | cov_cd 0.6006 | nna 0.5283 | clf_acc 0.8496 | nearest_cd 0.0275
+  step  30000: mmd_cd 0.0114 | cov_cd 0.5967 | nna 0.5356 | clf_acc 0.8818 | nearest_cd 0.0238
+wrote runs/benchmark/full30k/ptv3_ic_eps/eval_full.json
