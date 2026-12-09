@@ -1,0 +1,333 @@
+[data] 8 shapes | 512 validation clouds | real-cloud floor 0.01659
+dit (incontext) | pred=v loss=v | 10.06M params | lr=0.0001 ema=0.999 | device=cuda
+step    100 | loss 0.7292 | 20s
+step    200 | loss 0.6845 | 40s
+step    300 | loss 0.6562 | 59s
+step    400 | loss 0.6560 | 79s
+step    500 | loss 0.6252 | 98s
+step    600 | loss 0.6382 | 118s
+step    700 | loss 0.6557 | 138s
+step    800 | loss 0.6048 | 157s
+step    900 | loss 0.6676 | 177s
+step   1000 | loss 0.6486 | 196s
+  [sample @ 1000] nearest same-class Chamfer 0.05081 (floor 0.01659)
+step   1100 | loss 0.6238 | 218s
+step   1200 | loss 0.6163 | 238s
+step   1300 | loss 0.6167 | 257s
+step   1400 | loss 0.6242 | 277s
+step   1500 | loss 0.6830 | 296s
+step   1600 | loss 0.6551 | 316s
+step   1700 | loss 0.6550 | 335s
+step   1800 | loss 0.6183 | 355s
+step   1900 | loss 0.6355 | 374s
+step   2000 | loss 0.6307 | 394s
+  [sample @ 2000] nearest same-class Chamfer 0.02484 (floor 0.01659)
+step   2100 | loss 0.5664 | 416s
+step   2200 | loss 0.6428 | 436s
+step   2300 | loss 0.6324 | 455s
+step   2400 | loss 0.6270 | 475s
+step   2500 | loss 0.6385 | 494s
+step   2600 | loss 0.6227 | 514s
+step   2700 | loss 0.6179 | 533s
+step   2800 | loss 0.6800 | 553s
+step   2900 | loss 0.6423 | 572s
+step   3000 | loss 0.6386 | 592s
+  [sample @ 3000] nearest same-class Chamfer 0.02203 (floor 0.01659)
+step   3100 | loss 0.6313 | 614s
+step   3200 | loss 0.6404 | 634s
+step   3300 | loss 0.6504 | 653s
+step   3400 | loss 0.6702 | 673s
+step   3500 | loss 0.6050 | 692s
+step   3600 | loss 0.5737 | 712s
+step   3700 | loss 0.6040 | 731s
+step   3800 | loss 0.6127 | 751s
+step   3900 | loss 0.6396 | 770s
+step   4000 | loss 0.6293 | 790s
+  [sample @ 4000] nearest same-class Chamfer 0.02157 (floor 0.01659)
+step   4100 | loss 0.6158 | 812s
+step   4200 | loss 0.6380 | 831s
+step   4300 | loss 0.6313 | 851s
+step   4400 | loss 0.6301 | 871s
+step   4500 | loss 0.6054 | 890s
+step   4600 | loss 0.6200 | 910s
+step   4700 | loss 0.6635 | 929s
+step   4800 | loss 0.6253 | 949s
+step   4900 | loss 0.6343 | 968s
+step   5000 | loss 0.6146 | 988s
+  [sample @ 5000] nearest same-class Chamfer 0.02025 (floor 0.01659)
+step   5100 | loss 0.6261 | 1011s
+step   5200 | loss 0.6111 | 1030s
+step   5300 | loss 0.6652 | 1050s
+step   5400 | loss 0.6186 | 1069s
+step   5500 | loss 0.5724 | 1089s
+step   5600 | loss 0.6206 | 1108s
+step   5700 | loss 0.6036 | 1128s
+step   5800 | loss 0.6665 | 1147s
+step   5900 | loss 0.6416 | 1167s
+step   6000 | loss 0.6420 | 1186s
+  [sample @ 6000] nearest same-class Chamfer 0.01912 (floor 0.01659)
+step   6100 | loss 0.6307 | 1209s
+step   6200 | loss 0.6700 | 1228s
+step   6300 | loss 0.6616 | 1248s
+step   6400 | loss 0.6228 | 1267s
+step   6500 | loss 0.6490 | 1287s
+step   6600 | loss 0.6588 | 1306s
+step   6700 | loss 0.6462 | 1326s
+step   6800 | loss 0.6994 | 1345s
+step   6900 | loss 0.6418 | 1365s
+step   7000 | loss 0.6161 | 1384s
+  [sample @ 7000] nearest same-class Chamfer 0.01807 (floor 0.01659)
+step   7100 | loss 0.6420 | 1407s
+step   7200 | loss 0.6671 | 1426s
+step   7300 | loss 0.6137 | 1446s
+step   7400 | loss 0.6063 | 1466s
+step   7500 | loss 0.6505 | 1485s
+step   7600 | loss 0.6234 | 1505s
+step   7700 | loss 0.5980 | 1525s
+step   7800 | loss 0.6684 | 1544s
+step   7900 | loss 0.6093 | 1564s
+step   8000 | loss 0.6398 | 1584s
+  [sample @ 8000] nearest same-class Chamfer 0.01755 (floor 0.01659)
+step   8100 | loss 0.6316 | 1606s
+step   8200 | loss 0.6608 | 1626s
+step   8300 | loss 0.6678 | 1645s
+step   8400 | loss 0.6380 | 1665s
+step   8500 | loss 0.6408 | 1685s
+step   8600 | loss 0.6715 | 1704s
+step   8700 | loss 0.6279 | 1724s
+step   8800 | loss 0.5720 | 1743s
+step   8900 | loss 0.6073 | 1763s
+step   9000 | loss 0.6259 | 1782s
+  [sample @ 9000] nearest same-class Chamfer 0.01717 (floor 0.01659)
+step   9100 | loss 0.5890 | 1805s
+step   9200 | loss 0.6496 | 1824s
+step   9300 | loss 0.6114 | 1844s
+step   9400 | loss 0.6521 | 1863s
+step   9500 | loss 0.6119 | 1883s
+step   9600 | loss 0.6302 | 1902s
+step   9700 | loss 0.5901 | 1922s
+step   9800 | loss 0.5874 | 1941s
+step   9900 | loss 0.6467 | 1961s
+step  10000 | loss 0.6296 | 1981s
+  [sample @ 10000] nearest same-class Chamfer 0.01676 (floor 0.01659)
+step  10100 | loss 0.6205 | 2003s
+step  10200 | loss 0.6368 | 2023s
+step  10300 | loss 0.6535 | 2042s
+step  10400 | loss 0.6221 | 2062s
+step  10500 | loss 0.6276 | 2082s
+step  10600 | loss 0.6289 | 2101s
+step  10700 | loss 0.6654 | 2121s
+step  10800 | loss 0.6184 | 2140s
+step  10900 | loss 0.6348 | 2160s
+step  11000 | loss 0.5950 | 2179s
+  [sample @ 11000] nearest same-class Chamfer 0.01646 (floor 0.01659)
+step  11100 | loss 0.6524 | 2201s
+step  11200 | loss 0.6519 | 2221s
+step  11300 | loss 0.6456 | 2241s
+step  11400 | loss 0.6291 | 2260s
+step  11500 | loss 0.6172 | 2280s
+step  11600 | loss 0.6396 | 2299s
+step  11700 | loss 0.5870 | 2319s
+step  11800 | loss 0.6502 | 2338s
+step  11900 | loss 0.6158 | 2358s
+step  12000 | loss 0.6783 | 2377s
+  [sample @ 12000] nearest same-class Chamfer 0.01623 (floor 0.01659)
+step  12100 | loss 0.6048 | 2400s
+step  12200 | loss 0.5826 | 2419s
+step  12300 | loss 0.5845 | 2439s
+step  12400 | loss 0.6459 | 2458s
+step  12500 | loss 0.6242 | 2478s
+step  12600 | loss 0.6399 | 2498s
+step  12700 | loss 0.6662 | 2517s
+step  12800 | loss 0.6186 | 2537s
+step  12900 | loss 0.5871 | 2556s
+step  13000 | loss 0.6741 | 2576s
+  [sample @ 13000] nearest same-class Chamfer 0.01590 (floor 0.01659)
+step  13100 | loss 0.6921 | 2598s
+step  13200 | loss 0.6109 | 2617s
+step  13300 | loss 0.6538 | 2637s
+step  13400 | loss 0.6425 | 2657s
+step  13500 | loss 0.5912 | 2676s
+step  13600 | loss 0.6232 | 2696s
+step  13700 | loss 0.6549 | 2715s
+step  13800 | loss 0.5807 | 2735s
+step  13900 | loss 0.6320 | 2754s
+step  14000 | loss 0.6161 | 2774s
+  [sample @ 14000] nearest same-class Chamfer 0.01607 (floor 0.01659)
+step  14100 | loss 0.5969 | 2797s
+step  14200 | loss 0.6629 | 2816s
+step  14300 | loss 0.6733 | 2836s
+step  14400 | loss 0.6816 | 2855s
+step  14500 | loss 0.6126 | 2875s
+step  14600 | loss 0.6488 | 2894s
+step  14700 | loss 0.6035 | 2914s
+step  14800 | loss 0.6448 | 2933s
+step  14900 | loss 0.6218 | 2953s
+step  15000 | loss 0.6171 | 2973s
+  [sample @ 15000] nearest same-class Chamfer 0.01603 (floor 0.01659)
+step  15100 | loss 0.6791 | 2995s
+step  15200 | loss 0.5896 | 3015s
+step  15300 | loss 0.6374 | 3035s
+step  15400 | loss 0.5924 | 3054s
+step  15500 | loss 0.6161 | 3074s
+step  15600 | loss 0.6256 | 3093s
+step  15700 | loss 0.6066 | 3113s
+step  15800 | loss 0.5888 | 3132s
+step  15900 | loss 0.6032 | 3152s
+step  16000 | loss 0.5913 | 3171s
+  [sample @ 16000] nearest same-class Chamfer 0.01561 (floor 0.01659)
+step  16100 | loss 0.6467 | 3194s
+step  16200 | loss 0.6284 | 3213s
+step  16300 | loss 0.5897 | 3233s
+step  16400 | loss 0.6363 | 3252s
+step  16500 | loss 0.6401 | 3272s
+step  16600 | loss 0.6573 | 3291s
+step  16700 | loss 0.6079 | 3311s
+step  16800 | loss 0.6307 | 3330s
+step  16900 | loss 0.6315 | 3350s
+step  17000 | loss 0.6753 | 3370s
+  [sample @ 17000] nearest same-class Chamfer 0.01571 (floor 0.01659)
+step  17100 | loss 0.5951 | 3392s
+step  17200 | loss 0.6527 | 3411s
+step  17300 | loss 0.6461 | 3431s
+step  17400 | loss 0.6529 | 3451s
+step  17500 | loss 0.6241 | 3470s
+step  17600 | loss 0.6044 | 3490s
+step  17700 | loss 0.6599 | 3509s
+step  17800 | loss 0.5957 | 3529s
+step  17900 | loss 0.6495 | 3548s
+step  18000 | loss 0.6106 | 3568s
+  [sample @ 18000] nearest same-class Chamfer 0.01578 (floor 0.01659)
+step  18100 | loss 0.6234 | 3590s
+step  18200 | loss 0.6366 | 3610s
+step  18300 | loss 0.6197 | 3629s
+step  18400 | loss 0.6533 | 3649s
+step  18500 | loss 0.6195 | 3668s
+step  18600 | loss 0.7010 | 3688s
+step  18700 | loss 0.6250 | 3707s
+step  18800 | loss 0.6919 | 3727s
+step  18900 | loss 0.6654 | 3747s
+step  19000 | loss 0.6414 | 3766s
+  [sample @ 19000] nearest same-class Chamfer 0.01560 (floor 0.01659)
+step  19100 | loss 0.6420 | 3788s
+step  19200 | loss 0.6331 | 3808s
+step  19300 | loss 0.6121 | 3827s
+step  19400 | loss 0.5911 | 3847s
+step  19500 | loss 0.6682 | 3866s
+step  19600 | loss 0.6084 | 3886s
+step  19700 | loss 0.5879 | 3906s
+step  19800 | loss 0.6234 | 3925s
+step  19900 | loss 0.5996 | 3945s
+step  20000 | loss 0.6112 | 3964s
+  [sample @ 20000] nearest same-class Chamfer 0.01524 (floor 0.01659)
+step  20100 | loss 0.6268 | 3987s
+step  20200 | loss 0.6823 | 4007s
+step  20300 | loss 0.5895 | 4026s
+step  20400 | loss 0.5866 | 4046s
+step  20500 | loss 0.5992 | 4065s
+step  20600 | loss 0.6094 | 4085s
+step  20700 | loss 0.6487 | 4104s
+step  20800 | loss 0.6550 | 4124s
+step  20900 | loss 0.6139 | 4143s
+step  21000 | loss 0.6591 | 4163s
+  [sample @ 21000] nearest same-class Chamfer 0.01502 (floor 0.01659)
+step  21100 | loss 0.6199 | 4185s
+step  21200 | loss 0.6326 | 4205s
+step  21300 | loss 0.6298 | 4224s
+step  21400 | loss 0.6522 | 4244s
+step  21500 | loss 0.6634 | 4263s
+step  21600 | loss 0.6180 | 4283s
+step  21700 | loss 0.6220 | 4302s
+step  21800 | loss 0.6198 | 4322s
+step  21900 | loss 0.5938 | 4341s
+step  22000 | loss 0.5813 | 4361s
+  [sample @ 22000] nearest same-class Chamfer 0.01512 (floor 0.01659)
+step  22100 | loss 0.5855 | 4383s
+step  22200 | loss 0.6323 | 4403s
+step  22300 | loss 0.5711 | 4422s
+step  22400 | loss 0.6581 | 4442s
+step  22500 | loss 0.6185 | 4461s
+step  22600 | loss 0.6278 | 4481s
+step  22700 | loss 0.6505 | 4500s
+step  22800 | loss 0.6321 | 4520s
+step  22900 | loss 0.6602 | 4539s
+step  23000 | loss 0.6019 | 4559s
+  [sample @ 23000] nearest same-class Chamfer 0.01513 (floor 0.01659)
+step  23100 | loss 0.6447 | 4581s
+step  23200 | loss 0.5791 | 4601s
+step  23300 | loss 0.6055 | 4620s
+step  23400 | loss 0.6154 | 4640s
+step  23500 | loss 0.6218 | 4659s
+step  23600 | loss 0.6531 | 4679s
+step  23700 | loss 0.6504 | 4698s
+step  23800 | loss 0.6639 | 4718s
+step  23900 | loss 0.5817 | 4737s
+step  24000 | loss 0.6491 | 4757s
+  [sample @ 24000] nearest same-class Chamfer 0.01489 (floor 0.01659)
+step  24100 | loss 0.6451 | 4779s
+step  24200 | loss 0.6183 | 4799s
+step  24300 | loss 0.6377 | 4818s
+step  24400 | loss 0.6185 | 4838s
+step  24500 | loss 0.6351 | 4857s
+step  24600 | loss 0.6140 | 4877s
+step  24700 | loss 0.6280 | 4896s
+step  24800 | loss 0.6435 | 4916s
+step  24900 | loss 0.5809 | 4935s
+step  25000 | loss 0.5948 | 4955s
+  [sample @ 25000] nearest same-class Chamfer 0.01527 (floor 0.01659)
+step  25100 | loss 0.6213 | 4978s
+step  25200 | loss 0.6179 | 4997s
+step  25300 | loss 0.6253 | 5017s
+step  25400 | loss 0.6821 | 5036s
+step  25500 | loss 0.6459 | 5056s
+step  25600 | loss 0.6387 | 5075s
+step  25700 | loss 0.6871 | 5095s
+step  25800 | loss 0.6289 | 5114s
+step  25900 | loss 0.5959 | 5134s
+step  26000 | loss 0.6593 | 5153s
+  [sample @ 26000] nearest same-class Chamfer 0.01532 (floor 0.01659)
+step  26100 | loss 0.6368 | 5176s
+step  26200 | loss 0.6475 | 5195s
+step  26300 | loss 0.6197 | 5215s
+step  26400 | loss 0.6577 | 5234s
+step  26500 | loss 0.6583 | 5254s
+step  26600 | loss 0.6221 | 5273s
+step  26700 | loss 0.6280 | 5293s
+step  26800 | loss 0.5853 | 5312s
+step  26900 | loss 0.6262 | 5332s
+step  27000 | loss 0.6663 | 5351s
+  [sample @ 27000] nearest same-class Chamfer 0.01519 (floor 0.01659)
+step  27100 | loss 0.6509 | 5374s
+step  27200 | loss 0.5852 | 5393s
+step  27300 | loss 0.5934 | 5413s
+step  27400 | loss 0.6198 | 5432s
+step  27500 | loss 0.6802 | 5452s
+step  27600 | loss 0.6062 | 5471s
+step  27700 | loss 0.6176 | 5491s
+step  27800 | loss 0.5794 | 5510s
+step  27900 | loss 0.6466 | 5530s
+step  28000 | loss 0.6696 | 5549s
+  [sample @ 28000] nearest same-class Chamfer 0.01500 (floor 0.01659)
+step  28100 | loss 0.6032 | 5571s
+step  28200 | loss 0.6285 | 5591s
+step  28300 | loss 0.6056 | 5610s
+step  28400 | loss 0.6284 | 5630s
+step  28500 | loss 0.6695 | 5650s
+step  28600 | loss 0.6041 | 5669s
+step  28700 | loss 0.6294 | 5689s
+step  28800 | loss 0.6232 | 5708s
+step  28900 | loss 0.5840 | 5728s
+step  29000 | loss 0.6239 | 5747s
+  [sample @ 29000] nearest same-class Chamfer 0.01508 (floor 0.01659)
+step  29100 | loss 0.6749 | 5770s
+step  29200 | loss 0.6488 | 5789s
+step  29300 | loss 0.6059 | 5809s
+step  29400 | loss 0.6561 | 5828s
+step  29500 | loss 0.6277 | 5848s
+step  29600 | loss 0.5961 | 5867s
+step  29700 | loss 0.6621 | 5887s
+step  29800 | loss 0.6273 | 5906s
+step  29900 | loss 0.6281 | 5926s
+step  30000 | loss 0.6209 | 5945s
+  [sample @ 30000] nearest same-class Chamfer 0.01496 (floor 0.01659)
+done -> runs/benchmark/full30k/dit_ic_v
